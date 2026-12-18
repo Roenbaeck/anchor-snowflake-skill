@@ -111,6 +111,7 @@ In order, the templates for the temporalization produce:
 7. Natural keys, when the model has keys: for every route, a key view `key_{entity}_{route}`, a point-in-time key `pkey_{entity}_{route}` for a key that can change, and a check `ic_key_{entity}_{route}` (see below)
 8. Integrity checks: a view `ic_{table}` for every table, and `IntegrityViolations` for the whole model (see below)
 9. `COMMENT`s from the descriptions of the model
+10. A comment, `CONSTRAINTS THAT ARE NOT CHECKED`, that lists the `<constraint>` elements of the ties (when the model has some), which nothing in the script checks (`constraints.md`)
 
 Tables are `CREATE TABLE IF NOT EXISTS`, so running the script again on a database that has the model adds what is new and changes nothing else. Views and functions are `CREATE OR REPLACE ... COPY GRANTS`, so grants on them survive. Every table has a `CLUSTER BY`, every key is declared `RELY`, and the default for *now* is `sysdate()` (UTC). Every generated identity takes its value from a sequence named `{table}_ID_SEQ` (never `IDENTITY`): knots, anchors, nexuses and, in bi and crt, the posit of every attribute and tie (for example `ST_NAM_Stage_Name_Posit_ID_SEQ`). A load can therefore draw an identity first and insert it explicitly, as the load patterns in `SKILL.md` do.
 
