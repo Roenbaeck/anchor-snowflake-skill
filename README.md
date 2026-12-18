@@ -27,7 +27,7 @@ The skill lives in `.snowflake/cortex/skills/anchor-modeling/`, where Cortex Cod
 | `references/semantic-views.md` | Semantic views on an Anchor model, as of a point in time too |
 | `references/time.md` | Changing, happening and recording time; UTC and precision; where the times of a load come from; corrections, retractions and reliability |
 | `references/identity-and-keys.md` | Sequence identities, why not to hash natural keys, changing keys, early and late identity management |
-| `references/constraints.md` | Rules beyond the keys, which must hold in every time slice, as violation views |
+| `references/constraints.md` | Rules beyond the keys, which must hold in every time slice, as violation views, and a tie's `<constraint>` elements |
 | `references/performance.md` | When narrow tables win, join elimination, as-of joins over many dates (the twine), temporal dimensions |
 | `references/warehouse-practice.md` | Where the model fits (no persisted layers between landing zone and model), coming from Data Vault, loading discipline, agents querying it |
 | `generator/anchor_generator.sql` | The generator, as one SQL script to run once per account. Built from the [Anchor repository](https://github.com/Roenbaeck/anchor) (`tools/build-snowflake-generator.ps1`); the first lines say from which commit. Do not edit it |
